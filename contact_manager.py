@@ -90,6 +90,8 @@ class ContactManager(QMainWindow):
             "email": email,
             "phone": phone
         }
+
+        #todo: add a "age" property to the contact object
         
         self.contacts.append(contact)
         self.save_contacts()
