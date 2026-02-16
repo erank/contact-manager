@@ -166,8 +166,11 @@ class ContactManager(QMainWindow):
     
     def load_contacts(self):
         if os.path.exists(self.data_file):
-            with open(self.data_file, 'r') as f:
-                self.contacts = json.load(f)
+            try:
+                with open(self.data_file, 'r') as f:
+                    self.contacts = json.load(f)
+            except (json.JSONDecodeError, ValueError):
+                self.contacts = []
 
 app = QApplication(sys.argv)
 window = ContactManager()
